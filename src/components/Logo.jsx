@@ -1,6 +1,6 @@
 import './Logo.css'
 
-/** Custom SB mark - circuit node + signal arc */
+/** Custom SB Monogram - geometric S + B architectural mark */
 export default function Logo({ compact = false, className = '' }) {
   return (
     <span className={`brand-logo ${compact ? 'brand-logo--compact' : ''} ${className}`.trim()}>
@@ -9,7 +9,7 @@ export default function Logo({ compact = false, className = '' }) {
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-hidden
+        aria-hidden="true"
       >
         <rect
           x="1.5"
@@ -17,32 +17,30 @@ export default function Logo({ compact = false, className = '' }) {
           width="37"
           height="37"
           rx="10"
-          stroke="currentColor"
-          strokeOpacity="0.35"
+          fill="var(--surface)"
+          stroke="var(--border-strong)"
           strokeWidth="1.5"
         />
         <path
-          d="M11 26.5C11 20.5 14.5 17 20 14.5C25.5 12 28 9.5 28 6.5"
+          d="M18 12H13.5C11.843 12 10.5 13.343 10.5 15C10.5 16.657 11.843 18 13.5 18H16C17.657 18 19 19.343 19 21C19 22.657 17.657 24 16 24H10.5"
+          stroke="var(--text)"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M22.5 12V28M22.5 12H26.5C28.157 12 29.5 13.343 29.5 15C29.5 16.657 28.157 18 26.5 18H22.5M22.5 18H27C28.657 18 30 19.343 30 21V25C30 26.657 28.657 28 27 28H22.5"
           stroke="var(--green)"
-          strokeWidth="2"
+          strokeWidth="2.3"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <path
-          d="M12 30H28"
-          stroke="currentColor"
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <circle cx="20" cy="14.5" r="2.2" fill="var(--green)" />
-        <circle cx="28" cy="6.5" r="1.6" fill="var(--amber)" />
-        <circle cx="11" cy="26.5" r="1.6" fill="var(--green)" />
       </svg>
       {!compact && (
         <span className="brand-logo__word">
-          <span className="brand-logo__name">Sujal</span>
+          <span className="brand-logo__name">sujal</span>
           <span className="brand-logo__dot">.</span>
-          <span className="brand-logo__role">dev</span>
+          <span className="brand-logo__role">bolke</span>
         </span>
       )}
     </span>

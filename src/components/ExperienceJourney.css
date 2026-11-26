@@ -23,23 +23,23 @@
 }
 
 .journey-path-bg {
-  stroke: rgba(196, 205, 218, 0.14);
-  stroke-width: 16;
+  stroke: var(--border-strong);
+  stroke-width: 14;
   stroke-linecap: round;
   fill: none;
 }
 
 .journey-path-draw {
-  stroke: #c9d2de;
-  stroke-width: 16;
+  stroke: var(--green);
+  stroke-width: 14;
   stroke-linecap: round;
   fill: none;
-  filter: drop-shadow(0 0 12px rgba(61, 186, 164, 0.22));
+  opacity: 0.72;
 }
 
 .journey-path-dash {
-  stroke: rgba(6, 9, 15, 0.65);
-  stroke-width: 2.2;
+  stroke: var(--bg);
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 5 9;
   fill: none;
@@ -71,19 +71,22 @@
 }
 
 .journey-node__orb {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 2px solid rgba(61, 186, 164, 0.45);
-  background: radial-gradient(circle at 35% 30%, #1a2a2f, #0c1218 70%);
-  color: #3dbaa4;
-  box-shadow:
-    0 0 0 6px rgba(61, 186, 164, 0.08),
-    0 12px 28px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--green);
+  background: var(--bg-elevated);
+  color: var(--green);
+  box-shadow: var(--shadow-card);
   position: relative;
   z-index: 2;
+}
+
+.journey-node--champagne .journey-node__orb {
+  border-color: var(--amber);
+  color: var(--amber);
 }
 
 .journey-node--champagne .journey-node__orb {
@@ -152,15 +155,13 @@
 }
 
 .journey-pill--teal {
-  color: #041210;
-  background: #3dbaa4;
-  box-shadow: 0 0 0 1px rgba(61, 186, 164, 0.35);
+  color: var(--ink-on-accent);
+  background: var(--green);
 }
 
 .journey-pill--champagne {
-  color: #1a150c;
-  background: #c4a574;
-  box-shadow: 0 0 0 1px rgba(196, 165, 116, 0.35);
+  color: #12141a;
+  background: var(--amber);
 }
 
 .journey-year {

@@ -1,55 +1,99 @@
-import { about, profile } from '../data/content'
+import { useEffect, useRef, useState } from 'react'
+import { useInView } from 'framer-motion'
+import { about, openTo, profile } from '../data/content'
 import Reveal from '../components/Reveal'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './About.css'
 
-const photoSrc = `${import.meta.env.BASE_URL}${profile.photo}`
+function AnimatedMetric({ value }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, amount: 0.5 })
+  const reduce = usePrefersReducedMotion()
+  const match = value.match(/^([^0-9]*)(\d+)(.*)$/)
+  const [display, setDisplay] = useState(value)
+
+  useEffect(() => {
+    if (!inView || reduce || !match) {
+      setDisplay(value)
+      return
+    }
+    const prefix = match[1]
+    const target = parseInt(match[2], 10)
+    const suffix = match[3]
+    const duration = 900
+    const start = performance.now()
+
+    let raf = 0
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - t, 3)
+      const current = Math.round(target * eased)
+      setDisplay(`${prefix}${current}${suffix}`)
+      if (t < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, reduce, value])
+
+  return <span ref={ref}>{display}</span>
+}
 
 export default function About() {
   return (
-    <section className="section about" id="about">
+    <section className="section section--compact about" id="about">
       <div className="wrap">
-        <Reveal>
-          <div className="section-tag">{about.tag}</div>
-          <h2 className="section-title">{about.title}</h2>
+        <Reveal className="section-header">
+          <div>
+            <div className="eyebrow">Profile &amp; Direction</div>
+            <h2 className="section-title">
+              Bridging application code and <span className="serif-accent">cloud operations</span>
+            </h2>
+          </div>
+          <p className="section-subtitle">
+            {openTo.startDate} across {openTo.workModes.slice(0, 4).join(', ')}, or Remote.
+          </p>
         </Reveal>
 
-        <div className="about-grid">
-          <Reveal className="about-main" delay={0.05}>
-            <div className="about-photo-wrap">
-              <img
-                src={photoSrc}
-                alt={`${profile.name} - MERN Stack Developer`}
-                className="about-photo"
-                width={280}
-                height={280}
-              />
-              <div className="about-photo-meta">
-                <strong>{profile.name}</strong>
-                <span>{profile.role}</span>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="about-copy">
+        <div className="about-editorial">
+          <Reveal className="about-prose" delay={0.05}>
+            <div className="about-paragraphs">
               {about.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
+
+            <div className="about-roles-row">
+              <span className="about-roles-label">Target Roles:</span>
+              <div className="about-roles-list">
+                {openTo.roles.map((role) => (
+                  <span key={role} className="about-role-pill">
+                    {role}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="about-linkedin-link"
+            >
+              Connect on LinkedIn (linkedin.com/in/sujalbolke/) ↗
+            </a>
           </Reveal>
 
-          <Reveal className="about-stats" delay={0.12}>
-            {about.stats.map((stat, i) => (
-              <div className="stat-row" key={stat.label} style={{ '--i': i }}>
-                <span className="stat-value">{stat.value}</span>
-                <span className="stat-label">{stat.label}</span>
-              </div>
-            ))}
+          <Reveal className="about-metrics-panel" delay={0.1}>
+            <div className="about-ledger">
+              {about.stats.map((stat) => (
+                <div className="ledger-cell" key={stat.label}>
+                  <span className="ledger-val">
+                    <AnimatedMetric value={stat.value} />
+                  </span>
+                  <span className="ledger-lbl">{stat.label}</span>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </div>

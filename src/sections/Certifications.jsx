@@ -1,84 +1,161 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { PiCaretDownBold, PiCertificateDuotone, PiMagnifyingGlassPlusDuotone, PiXBold } from 'react-icons/pi'
 import { certifications } from '../data/content'
 import Reveal from '../components/Reveal'
+import TechIcon from '../components/TechIcon'
 import './Certifications.css'
 
-function asset(path) {
-  return `${import.meta.env.BASE_URL}${path}`
-}
-
 export default function Certifications() {
-  const [active, setActive] = useState(null)
+  const [showAll, setShowAll] = useState(false)
+  const [preview, setPreview] = useState(null)
+
+  useEffect(() => {
+    if (!preview) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPreview(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [preview])
 
   return (
-    <section className="section certifications" id="certificates">
+    <section className="section certifications" id="certifications">
       <div className="wrap">
-        <Reveal>
-          <div className="section-tag">{certifications.tag}</div>
-          <h2 className="section-title">{certifications.title}</h2>
-          <p className="certs__intro">{certifications.intro}</p>
+        <Reveal className="section-header">
+          <div>
+            <div className="eyebrow">{certifications.tag}</div>
+            <h2 className="section-title">
+              Verified <span className="serif-accent">certifications</span> &amp; honors
+            </h2>
+          </div>
+          <p className="section-subtitle">{certifications.subtitle}</p>
         </Reveal>
 
-        <div className="certs__grid">
-          {certifications.items.map((item, i) => (
-            <Reveal key={item.id} delay={Math.min(i * 0.04, 0.28)}>
-              <button
-                type="button"
-                className="certs__card"
-                onClick={() => setActive(item)}
-                aria-label={`View ${item.title}`}
-              >
-                <div className="certs__thumb">
-                  <img src={asset(item.image)} alt="" loading="lazy" />
-                </div>
-                <div className="certs__meta">
-                  <div className="certs__score">{item.score}</div>
+        <div className="cert-featured-grid">
+          {certifications.featured.map((item, idx) => (
+            <Reveal key={item.id} delay={0.05 * idx}>
+              <article className="bezel-shell cert-f-shell">
+                <div className="bezel-core cert-f-core">
+                  <div className="cert-f-top">
+                    <span className="cert-f-badge">{item.badge}</span>
+                    <PiCertificateDuotone size={24} className="cert-f-icon" aria-hidden="true" />
+                  </div>
                   <h3>{item.title}</h3>
-                  <p>{item.org}</p>
-                  <span>{item.detail}</span>
+                  <p className="cert-f-issuer">{item.issuer}</p>
+                  <p className="cert-f-detail">{item.detail}</p>
+                  <div className="cert-f-tech">
+                    {item.tech.map((t) => (
+                      <span key={t}>
+                        <TechIcon name={t} size={17} />
+                        <span>{t}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </button>
+              </article>
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.14} className="certs-drawer-wrap">
+          <button
+            type="button"
+            className="certs-toggle-btn"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((v) => !v)}
+          >
+            <span>
+              {showAll
+                ? 'Hide verified certificate scans'
+                : `View ${certifications.items.length} verified certificate & competition scans`}
+            </span>
+            <PiCaretDownBold
+              size={14}
+              className={showAll ? 'is-rotated' : ''}
+              aria-hidden="true"
+            />
+          </button>
+
+          <AnimatePresence>
+            {showAll && (
+              <motion.div
+                className="certs-grid"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+              >
+                {certifications.items.map((cert) => (
+                  <button
+                    type="button"
+                    className="cert-card cert-card--interactive"
+                    key={cert.id}
+                    onClick={() => setPreview(cert)}
+                    aria-label={`Preview ${cert.title}`}
+                  >
+                    <div className="cert-card__img">
+                      <img
+                        src={`${import.meta.env.BASE_URL}${cert.image}`}
+                        alt={`${cert.title} - ${cert.org}`}
+                        loading="lazy"
+                      />
+                      <span className="cert-card__zoom" aria-hidden="true">
+                        <PiMagnifyingGlassPlusDuotone size={18} />
+                      </span>
+                    </div>
+                    <div className="cert-card__body">
+                      <span className="cert-card__score">{cert.score}</span>
+                      <h4>{cert.title}</h4>
+                      <p>{cert.org}</p>
+                    </div>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Reveal>
       </div>
 
       <AnimatePresence>
-        {active && (
+        {preview && (
           <motion.div
-            className="certs__lightbox"
+            className="cert-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={preview.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={active.title}
+            onClick={() => setPreview(null)}
           >
-            <motion.figure
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            <motion.div
+              className="cert-lightbox__dialog"
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={asset(active.image)} alt={active.title} />
-              <figcaption>
-                <strong>{active.title}</strong>
-                <span>
-                  {active.org} · {active.score}
-                </span>
-              </figcaption>
-              <button
-                type="button"
-                className="certs__close"
-                onClick={() => setActive(null)}
-                aria-label="Close certificate"
-              >
-                Close
-              </button>
-            </motion.figure>
+              <div className="cert-lightbox__head">
+                <div>
+                  <strong>{preview.title}</strong>
+                  <span>{preview.org} - {preview.score}</span>
+                </div>
+                <button
+                  type="button"
+                  className="cert-lightbox__close"
+                  onClick={() => setPreview(null)}
+                  aria-label="Close preview"
+                >
+                  <PiXBold size={16} />
+                </button>
+              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}${preview.image}`}
+                alt={`${preview.title} - ${preview.org}`}
+              />
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

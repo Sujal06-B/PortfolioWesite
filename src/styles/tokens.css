@@ -1,57 +1,67 @@
 :root,
 [data-theme='dark'] {
-  /* Precision Ink - DevOps / Systems Engineering theme */
-  --bg: #06090f;
-  --bg-elevated: #0b1018;
-  --surface: #101720;
-  --surface-hover: #15202c;
-  --border: rgba(186, 206, 232, 0.12);
-  --border-strong: rgba(186, 206, 232, 0.20);
-  --text: #f0f4f8;
-  --text-dim: #a6b4c9;
-  --text-faint: #8090a7;
+  /* Deep Slate Ink & Electric Cobalt + Warm Terracotta */
+  --bg: #0b0d11;
+  --bg-elevated: #12151c;
+  --surface: #181c26;
+  --surface-hover: #202532;
+  --bezel-outer: rgba(255, 255, 255, 0.032);
+  --border: rgba(226, 232, 240, 0.085);
+  --border-strong: rgba(226, 232, 240, 0.16);
+  --text: #f2f4f8;
+  --text-dim: #9da7b8;
+  --text-faint: #687385;
 
-  /* Primary signal: refined teal / infra mint */
-  --green: #3dbaa4;
-  --green-soft: rgba(61, 186, 164, 0.14);
-  --green-dim: #2a8f7d;
-  --green-bright: #56d4bc;
+  /* Primary accent: Electric Cobalt Blue */
+  --green: #4f7cff;
+  --green-soft: rgba(79, 124, 255, 0.12);
+  --green-dim: #3b63d6;
+  --green-bright: #7398ff;
 
-  /* Secondary: warm champagne */
-  --amber: #d2b384;
-  --amber-soft: rgba(210, 179, 132, 0.14);
+  /* Secondary accent: Warm Terracotta */
+  --amber: #e88b5a;
+  --amber-soft: rgba(232, 139, 90, 0.12);
 
-  --ink-on-accent: #041210;
-  --radius: 14px;
-  --radius-sm: 9px;
-  --maxw: 1120px;
-  --nav-h: 68px;
-  --font-display: 'Syne', system-ui, sans-serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink-on-accent: #ffffff;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 16px 40px rgba(2, 6, 18, 0.36);
+  --radius: 24px;
+  --radius-inner: 18px;
+  --radius-sm: 12px;
+  --maxw: 1200px;
+  --nav-h: 76px;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
-  --header-bg: rgba(6, 9, 15, 0.78);
-  --footer-bg: rgba(11, 16, 24, 0.9);
+  --header-bg: rgba(18, 21, 28, 0.8);
+  --footer-bg: #0b0d11;
 }
 
 [data-theme='light'] {
-  --bg: #f4f7f8;
+  /* Warm Stone Paper & Deep Sapphire + Burnt Sienna */
+  --bg: #f4f3ef;
   --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --surface-hover: #eef3f4;
-  --border: rgba(15, 30, 40, 0.08);
-  --border-strong: rgba(15, 30, 40, 0.14);
-  --text: #121a22;
-  --text-dim: #4a5a68;
-  --text-faint: #748290;
-  --green: #1f9f86;
-  --green-soft: rgba(31, 159, 134, 0.12);
-  --green-dim: #187a67;
-  --green-bright: #24b899;
-  --amber: #b8893f;
-  --amber-soft: rgba(184, 137, 63, 0.14);
-  --ink-on-accent: #041210;
-  --header-bg: rgba(244, 247, 248, 0.86);
-  --footer-bg: #e8eef0;
+  --surface: #eae8e2;
+  --surface-hover: #e1dfd7;
+  --bezel-outer: rgba(18, 20, 26, 0.03);
+  --border: rgba(18, 20, 26, 0.09);
+  --border-strong: rgba(18, 20, 26, 0.16);
+  --text: #12141a;
+  --text-dim: #4b5260;
+  --text-faint: #737b8c;
+
+  --green: #2554d4;
+  --green-soft: rgba(37, 84, 212, 0.09);
+  --green-dim: #1d44b0;
+  --green-bright: #3b69e6;
+
+  --amber: #c25927;
+  --amber-soft: rgba(194, 89, 39, 0.1);
+
+  --ink-on-accent: #ffffff;
+  --shadow-card: 0 1px 2px rgba(18, 20, 26, 0.04), 0 14px 34px rgba(18, 20, 26, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.84);
+  --footer-bg: #eae8e2;
 }

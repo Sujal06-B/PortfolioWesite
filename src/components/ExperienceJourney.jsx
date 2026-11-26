@@ -7,21 +7,21 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 import {
-  GraduationCap,
-  Trophy,
-  Brain,
-  Briefcase,
-  Rocket,
-} from 'lucide-react'
+  PiGraduationCapDuotone,
+  PiTrophyDuotone,
+  PiBrainDuotone,
+  PiBriefcaseDuotone,
+  PiRocketLaunchDuotone,
+} from 'react-icons/pi'
 import { experience } from '../data/content'
 import './ExperienceJourney.css'
 
 const ICONS = {
-  graduation: GraduationCap,
-  trophy: Trophy,
-  brain: Brain,
-  briefcase: Briefcase,
-  rocket: Rocket,
+  graduation: PiGraduationCapDuotone,
+  trophy: PiTrophyDuotone,
+  brain: PiBrainDuotone,
+  briefcase: PiBriefcaseDuotone,
+  rocket: PiRocketLaunchDuotone,
 }
 
 const easeOut = [0.22, 1, 0.36, 1]
@@ -48,7 +48,7 @@ function JourneyNode({ stage, index, total }) {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ type: 'spring', stiffness: 320, damping: 22, delay: 0.08 }}
         >
-          <Icon size={20} strokeWidth={1.75} />
+          <Icon size={24} />
         </motion.div>
         {index < total - 1 ? <div className="journey-node__gap" /> : null}
       </div>

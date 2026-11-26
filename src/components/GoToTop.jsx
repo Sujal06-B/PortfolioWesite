@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp } from 'lucide-react'
+import { PiArrowUpBold } from 'react-icons/pi'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './GoToTop.css'
 
@@ -44,7 +44,7 @@ export default function GoToTop() {
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.92 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ArrowUp size={18} strokeWidth={2} />
+          <PiArrowUpBold size={18} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

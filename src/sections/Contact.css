@@ -1,43 +1,78 @@
-.contact-panel {
-  text-align: center;
-  padding: 56px 28px;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 4px);
-  background:
-    radial-gradient(ellipse 60% 80% at 50% 0%, var(--green-soft), transparent 60%),
-    var(--bg-elevated);
+.contact-core {
+  padding: clamp(36px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.section-tag.center {
-  justify-content: center;
-}
-
-.section-tag.center::before {
-  display: none;
-}
-
-.contact-panel h2 {
+.contact-title {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  letter-spacing: -0.035em;
-  margin-bottom: 14px;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  max-width: 18ch;
+  margin-bottom: 16px;
 }
 
-.contact-panel > p {
+.contact-body {
+  font-size: 1rem;
   color: var(--text-dim);
-  max-width: 42ch;
-  margin: 0 auto 28px;
+  max-width: 54ch;
+  line-height: 1.65;
+  margin-bottom: 28px;
 }
 
-.contact-methods {
+.contact-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  justify-content: center;
+  margin-bottom: 32px;
 }
 
-.location {
-  margin-top: 24px;
-  font-size: 13px;
+.contact-links {
+  width: 100%;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.18s var(--ease-soft);
+}
+
+.contact-links a:hover {
+  color: var(--green);
+}
+
+.contact-links span {
   color: var(--text-faint);
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .contact-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-actions .btn-pill {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .contact-links span {
+    margin-left: 0;
+    width: 100%;
+  }
 }

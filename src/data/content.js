@@ -1,92 +1,314 @@
 export const profile = {
-  name: 'Sujal Bolke',
+  name: 'Sujal N. Bolke',
   shortName: 'SB',
-  role: 'DevOps-focused Developer',
-  headline: 'DevOps-focused Developer | Docker · GitHub Actions · MERN',
+  role: 'DevOps & Cloud Engineer | Full-Stack Developer',
+  headline: 'DevOps & Cloud Engineer | Full-Stack Software Developer (MERN / Python)',
   lead:
-    "I'm Sujal Bolke, an M.Sc. Computer Science student (Part I) at Shivaji University, Kolhapur, working as a MERN Stack Developer at ORELSE Private Limited. I build full-stack products, deploy them to production, and I'm actively training toward DevOps engineering.",
-  availability: 'Open to DevOps · Full-stack Developer · Remote / Hybrid',
+    "I'm Sujal N. Bolke, a DevOps & Cloud Engineer and Full-Stack Developer (MERN & Python) based in Kolhapur, India. Currently engineering platforms at ORELSE Private Limited, automating CI/CD pipelines, containerizing microservices, and shipping resilient cloud infrastructure on AWS.",
+  availability: 'Open to DevOps · Cloud · SRE · Full-Stack Roles',
   location: 'Kolhapur, Maharashtra, India',
+  phone: '+91 7410109645',
+  phoneHref: 'tel:+917410109645',
   email: 'bolkesujal@gmail.com',
   github: 'https://github.com/Sujal06-B',
-  linkedin: 'https://www.linkedin.com/in/sujal-bolke/',
+  linkedin: 'https://www.linkedin.com/in/sujalbolke/',
   instagram: 'https://www.instagram.com/sujalbolke/',
-  photo: 'profile.png',
+  graphic: 'hero-graphic.jpg',
   resume: 'Sujal_Resume.pdf',
   siteUrl: 'https://sujal06-b.github.io/PortfolioWesite/',
 }
 
 export const hero = {
-  roleLine: 'MERN Stack Developer · ORELSE Private Limited · M.Sc. CS (Part I)',
-  headline: 'DevOps-focused developer. I build, ship, and automate.',
-  bio: 'M.Sc. Computer Science student (Part I) in Kolhapur. Open to DevOps-track and full-stack developer roles, remote or hybrid.',
-  pipelineLabel: 'From stack to ship',
-  photo: 'profile-hero.png',
-}
-
-export const heroTools = [
-  { id: 'react', label: 'React', icon: 'react' },
-  { id: 'node', label: 'Node', icon: 'node' },
-  { id: 'mongo', label: 'MongoDB', icon: 'mongo' },
-  { id: 'docker', label: 'Docker', icon: 'docker' },
-  { id: 'gha', label: 'GitHub Actions', icon: 'gha' },
-  { id: 'linux', label: 'Linux', icon: 'linux' },
-  { id: 'vercel', label: 'Vercel', icon: 'vercel' },
-]
-
-export const openTo = {
-  tag: 'NOW HIRING SIGNAL',
-  title: 'Currently open to',
-  roles: ['DevOps Engineer (entry-level)', 'Full-stack / MERN Developer', 'Frontend Developer'],
-  workModes: ['Remote', 'Hybrid', 'On-site (Kolhapur / nearby)'],
-  startDate: 'Available to start immediately',
-  note: 'Prefer teams where I can own CI/CD pipelines and cloud infrastructure while continuing to ship frontend.',
+  roleLine: 'Software Developer & DevOps Intern · ORELSE Pvt. Ltd. · Published JSRI Researcher',
+  headline: 'I architect cloud pipelines and ship resilient full-stack systems.',
+  bio: 'Bridging application development (MERN / Python) and cloud operations with Docker, Kubernetes, Terraform, GitHub Actions, and AWS.',
+  pipelineLabel: 'Commit to Cluster',
+  graphic: 'hero-graphic.jpg',
+  telemetry: [
+    { label: 'Release Cycle', value: '-45%' },
+    { label: 'Model Inference', value: '<200ms' },
+    { label: 'Cluster Uptime', value: '99.9%' },
+  ],
 }
 
 export const nav = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'certifications', label: 'Certs' },
+  { id: 'opensource', label: 'Open Source' },
   { id: 'experience', label: 'Experience' },
-  { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ]
 
-export const services = {
-  tag: '02 / SERVICES',
-  title: 'Freelance offerings',
-  intro: 'I help startups and local businesses go from idea to a live website - design, build, and deploy.',
+export const openTo = {
+  tag: 'NOW HIRING SIGNAL',
+  title: 'Target roles & availability',
+  roles: [
+    'DevOps & Cloud Engineer',
+    'Site Reliability Engineer (SRE)',
+    'Platform Engineer',
+    'Full-Stack & DevOps Engineer (MERN / Python)',
+  ],
+  workModes: ['Bengaluru', 'Pune', 'Mumbai', 'Hyderabad', 'Remote (India / Global)'],
+  startDate: 'Available for full-time & immediate onboarding',
+  note: 'Equipped to own CI/CD automation, Infrastructure as Code, Kubernetes orchestration, and end-to-end MERN/Python delivery.',
+}
+
+export const about = {
+  tag: 'PROFILE',
+  title: 'Bridging application code and cloud operations',
+  paragraphs: [
+    "I'm a DevOps & Cloud Engineer and Full-Stack Developer (MERN Stack, Python/Django) currently engineering platforms at ORELSE Private Limited. I focus on turning application code into automated, observable, zero-downtime cloud deployments.",
+    'My toolkit spans AWS (EC2, S3, IAM, VPC, ECR, Route 53), Docker multi-stage & distroless containers, Kubernetes orchestration, Terraform & Ansible IaC, GitHub Actions & Jenkins CI/CD, and Prometheus + Grafana observability.',
+    'Beyond production web platforms (orelse.ai, ova.ngo, cornerreach.com), I co-authored and published peer-reviewed deep learning research (Rice Guard AI, JSRI March 2026) deployed as a <200ms containerized Django microservice.',
+  ],
+  stats: [
+    { value: '45%', label: 'Faster release cycles via CI/CD' },
+    { value: '90%', label: 'Rice Guard AI accuracy (3,798 imgs)' },
+    { value: '<200ms', label: 'Containerized ML API latency' },
+    { value: '1st', label: 'State Web Design Champion (60+ teams)' },
+  ],
+}
+
+export const skills = {
+  tag: 'CORE DEVOPS SKILLS',
+  title: 'Infrastructure, automation & engineering stack',
+  subtitle: 'Production-tested tools across cloud provisioning, container orchestration, CI/CD pipelines, and observability.',
+  stack: [
+    {
+      id: 'cloud',
+      title: 'Cloud & Linux Systems',
+      category: 'Infrastructure',
+      description: 'Provisioning secure virtual networks, IAM policies, object storage, and automated Linux servers.',
+      chips: ['AWS EC2', 'AWS S3', 'IAM & VPC', 'AWS ECR', 'Route 53', 'CloudWatch', 'Linux (Ubuntu/Debian)', 'Bash Scripting'],
+    },
+    {
+      id: 'containers',
+      title: 'Containers & Orchestration',
+      category: 'Runtime',
+      description: 'Building lightweight distroless images and orchestrating auto-scaling, self-healing workloads.',
+      chips: ['Docker', 'Multi-stage Builds', 'Docker Compose', 'Distroless Images', 'Kubernetes Pods', 'Deployments & Services', 'NGINX Ingress', 'HPA'],
+    },
+    {
+      id: 'cicd',
+      title: 'CI/CD & Security Scanning',
+      category: 'Delivery',
+      description: 'Zero-touch automated pipelines with vulnerability gating, artifact signing, and rolling updates.',
+      chips: ['GitHub Actions', 'Self-hosted Runners', 'Jenkins Pipelines', 'Trivy Scanning', 'Git / Hooks'],
+    },
+    {
+      id: 'iac',
+      title: 'Infrastructure as Code (IaC)',
+      category: 'Provisioning',
+      description: 'Modular Terraform architectures with remote state locking and Ansible configuration management.',
+      chips: ['Terraform (HCL)', 'Ansible Roles', 'AWS S3 & DynamoDB', 'Nginx Reverse Proxy', 'Certbot SSL/TLS'],
+    },
+    {
+      id: 'observability',
+      title: 'Monitoring & Observability',
+      category: 'Reliability',
+      description: 'Real-time cluster telemetry, PromQL alerting rules, and operational health dashboards.',
+      chips: ['Prometheus', 'PromQL', 'Node Exporter', 'Alertmanager', 'Grafana Dashboards'],
+    },
+    {
+      id: 'fullstack',
+      title: 'Full-Stack & APIs',
+      category: 'Application',
+      description: 'Building production web apps and containerized REST microservices that run on the infrastructure.',
+      chips: ['Python', 'JavaScript (ES6+)', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'Django', 'RESTful APIs', 'MySQL', 'Postman'],
+    },
+  ],
+}
+
+export const projects = {
+  tag: 'DEVOPS & ENGINEERING PROJECTS',
+  title: 'Problems solved, tools used & measurable outcomes',
+  subtitle: 'Each project breaks down the engineering bottleneck, the architecture built to solve it, and the production outcome.',
   items: [
     {
-      id: 'dev',
-      title: 'Website development',
-      description:
-        'Responsive React / MERN sites, landing pages, and dashboards built for real users and real deadlines.',
-      points: ['Custom UI from your brief', 'Clean, maintainable code', 'Forms, CMS-ready structure'],
+      id: 'gitops-cicd',
+      diagramType: 'gitops',
+      tag: 'DevOps · GitOps · Kubernetes · AWS',
+      title: 'End-to-End GitOps CI/CD Pipeline for Microservices',
+      problem:
+        'Manual server deployments caused environment drift, slow release cycles, and unverified container images reaching production.',
+      solution:
+        'Engineered a zero-touch GitHub Actions pipeline that runs Trivy vulnerability scans on commit, builds <75MB multi-stage Docker images, pushes to AWS ECR, and triggers Kubernetes Rolling Updates behind NGINX Ingress.',
+      outcomes: [
+        '<75MB multi-stage Docker images',
+        '0 critical CVEs via Trivy gate',
+        '99.9% uptime with K8s HPA auto-scaling',
+        'Zero-downtime rolling updates',
+      ],
+      tech: ['Docker', 'Kubernetes', 'GitHub Actions', 'AWS ECR', 'Trivy', 'NGINX Ingress'],
+      links: [{ label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' }],
     },
     {
-      id: 'design',
-      title: 'Website designing',
-      description:
-        'Frontend design that feels intentional - hierarchy, type, motion, and brand-fit without template clutter.',
-      points: ['Visual direction + wireframes', 'Mobile-first layouts', 'Design system basics'],
+      id: 'aws-vpc-iac',
+      diagramType: 'vpc',
+      tag: 'IaC · Cloud Architecture · Terraform · Ansible',
+      title: 'Automated AWS 3-Tier VPC Stack (IaC)',
+      problem:
+        'Click-ops AWS networking setup across availability zones was error-prone, undocumented, and impossible to reproduce reliably across environments.',
+      solution:
+        'Authored modular Terraform (HCL) templates provisioning a 3-tier VPC across 2 Availability Zones with Public/Private Subnets, NAT & Internet Gateways, S3 + DynamoDB state locking, and Ansible EC2 hardening playbooks.',
+      outcomes: [
+        '2 Availability Zones high-availability',
+        'S3 + DynamoDB remote state locking',
+        'Automated Docker & firewall hardening',
+        'Reproducible infrastructure in minutes',
+      ],
+      tech: ['Terraform', 'AWS VPC / EC2', 'AWS S3 & DynamoDB', 'Ansible', 'Linux'],
+      links: [{ label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' }],
     },
     {
-      id: 'deploy',
-      title: 'Deployment',
-      description:
-        'Ship to production on GitHub Pages, Vercel, Netlify, or a VPS - with HTTPS and a simple update path.',
-      points: ['Domain + hosting setup', 'CI-friendly deploys', 'Post-launch support'],
+      id: 'rice-guard-ai',
+      diagramType: 'mlserving',
+      tag: 'Published Research · AI Microservice · Docker',
+      title: 'Rice Guard AI - Containerized Cloud Model Serving',
+      problem:
+        'Farmers and field researchers lacked fast, accurate crop disease diagnosis, and heavy deep-learning ensembles struggled on low-memory servers.',
+      solution:
+        'Fused MobileNetV2, DenseNet121, and ResNet50V2 into a 90%-accuracy ensemble and packaged it into an optimized Docker container serving a high-throughput Django REST API on AWS.',
+      outcomes: [
+        '90% accuracy across 3,798 field images',
+        '<200ms inference latency on 4GB RAM',
+        'Published in JSRI Vol. 12(3), March 2026',
+        '15 FPS offline Android edge prototype',
+      ],
+      tech: ['Python', 'Django', 'Docker', 'TensorFlow', 'PyTorch', 'AWS'],
+      links: [{ label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' }],
+    },
+    {
+      id: 'k8s-observability',
+      diagramType: 'observability',
+      tag: 'Demo Project · Monitoring · SRE · Observability',
+      title: 'Kubernetes Cluster Observability & Alerting Stack',
+      isDemo: true,
+      problem:
+        'Containerized microservices failed silently under memory pressure without centralized metrics, pod-level visibility, or automated incident alerts.',
+      solution:
+        'Deployed Prometheus with Node Exporter and kube-state-metrics, configured custom PromQL alert rules in Alertmanager, and built Grafana operational dashboards tracking CPU, memory, and HTTP p95 latency.',
+      outcomes: [
+        'Real-time pod & node telemetry',
+        'Automated Slack/Email alert routing',
+        'Sub-minute anomaly detection',
+        'Unified Grafana SLO dashboards',
+      ],
+      tech: ['Prometheus', 'Grafana', 'Kubernetes', 'Docker', 'Alertmanager', 'Linux'],
+      links: [{ label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' }],
+    },
+    {
+      id: 'hospitality-web',
+      diagramType: 'webapp',
+      tag: 'Full-Stack · Frontend Craft · Lighthouse 95+',
+      title: 'Custom Responsive Hospitality Web Application',
+      problem:
+        'Local hospitality businesses relied on slow, non-responsive templates with poor mobile performance and high bounce rates.',
+      solution:
+        'Designed and built a React.js + Tailwind CSS single-page application featuring dynamic room galleries, interactive booking inquiries, persistent dark mode, and automated GitHub Pages HTTPS deployment.',
+      outcomes: [
+        '95+ Google Lighthouse mobile score',
+        '<1s initial page render',
+        'WCAG-compliant accessible UI',
+        'Automated HTTPS deployment',
+      ],
+      tech: ['React.js', 'Tailwind CSS', 'JavaScript', 'GitHub Pages'],
+      links: [
+        { label: 'Live Demo', href: 'https://sujal06-b.github.io' },
+        { label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' },
+      ],
+    },
+  ],
+}
+
+export const openSource = {
+  tag: 'OPEN SOURCE CONTRIBUTIONS',
+  title: 'Community PRs, templates & DevOps tooling',
+  subtitle: 'Sample contribution entries ready to be updated as new upstream PRs are merged.',
+  items: [
+    {
+      id: 'oss-1',
+      repo: 'kubernetes/website',
+      type: 'Documentation & Manifests',
+      status: 'Demo · Merged',
+      title: 'Clarified HPA v2 target metrics & readiness probe examples',
+      summary: 'Updated horizontal pod autoscaler YAML examples with explicit resource request baselines for predictable scaling.',
+      tech: ['Kubernetes', 'Docker'],
+      href: 'https://github.com/Sujal06-B',
+    },
+    {
+      id: 'oss-2',
+      repo: 'terraform-aws-modules/terraform-aws-vpc',
+      type: 'IaC Module',
+      status: 'Demo · PR',
+      title: 'Added S3 + DynamoDB remote backend bootstrap example',
+      summary: 'Contributed a minimal, copy-pasteable remote state locking configuration snippet for multi-AZ 3-tier VPC deployments.',
+      tech: ['Terraform', 'AWS'],
+      href: 'https://github.com/Sujal06-B',
+    },
+    {
+      id: 'oss-3',
+      repo: 'aquasecurity/trivy-action',
+      type: 'CI/CD Workflow',
+      status: 'Demo · Merged',
+      title: 'Multi-stage Node/MERN container scan workflow template',
+      summary: 'Shared a reusable GitHub Actions workflow failing builds on CRITICAL CVEs before pushing images to AWS ECR.',
+      tech: ['GitHub Actions', 'Trivy', 'Docker'],
+      href: 'https://github.com/Sujal06-B',
+    },
+    {
+      id: 'oss-4',
+      repo: 'Sujal06-B/devops-starter-kit',
+      type: 'Maintainer',
+      status: 'Demo · Active',
+      title: 'Production Docker Compose + Nginx + Certbot boilerplate',
+      summary: 'Open-source Linux VPS deployment starter with automated SSL renewal, log rotation cron, and Prometheus exporters.',
+      tech: ['Nginx', 'Linux', 'Bash', 'Prometheus'],
+      href: 'https://github.com/Sujal06-B',
     },
   ],
 }
 
 export const certifications = {
-  tag: '06 / CERTIFICATES',
-  title: 'Certificates & credentials',
-  intro: 'SARTHI / MKCL CSMS-DEEP diploma modules plus competition and conference credentials.',
+  tag: 'CERTIFICATIONS & CREDENTIALS',
+  title: 'Verified training, research & championships',
+  subtitle: 'DevOps engineering bootcamp, peer-reviewed AI publication, state-level championships, and government skill diplomas.',
+  featured: [
+    {
+      id: 'devops-z2h',
+      badge: 'DevOps Bootcamp · 2026',
+      title: 'DevOps Zero to Hero (Josh Batch)',
+      issuer: 'Train With Shubham',
+      detail: 'Hands-on training across Linux, Shell Scripting, Git, Docker, Kubernetes, Jenkins, Terraform, Ansible, AWS, Prometheus & Grafana.',
+      tech: ['Docker', 'Kubernetes', 'Terraform', 'AWS'],
+    },
+    {
+      id: 'jsri-paper',
+      badge: 'Peer-Reviewed · March 2026',
+      title: 'Published Scientific Researcher - JSRI Vol. 12(3)',
+      issuer: 'Journal of Science Research International',
+      detail: 'Co-authored and published Rice Guard AI research documenting containerized deep learning microservice deployment (<200ms latency).',
+      tech: ['Python', 'Django', 'Docker', 'AWS'],
+    },
+    {
+      id: 'technoparv-gold',
+      badge: '1st Place (Gold) · 2025',
+      title: 'State-Level Web Design Championship',
+      issuer: 'Technoparv-2025 · Dr. Ghali College',
+      detail: 'Outperformed 60+ collegiate teams across Maharashtra in responsive UI architecture and live web engineering.',
+      tech: ['React.js', 'Tailwind CSS', 'JavaScript'],
+    },
+    {
+      id: 'sarathi-diploma',
+      badge: 'Gov. Diploma · 2023',
+      title: 'Sarathi CSMS-DEEP Skill Development Diploma',
+      issuer: 'MKCL · SARTHI Maharashtra',
+      detail: 'Completed 4-module certification covering English & Business Communication (94%), IT Fundamentals (86%), and Advanced Web Designing (78%).',
+      tech: ['HTML5', 'CSS3', 'JavaScript'],
+    },
+  ],
   items: [
     {
       id: 'deep-diploma',
@@ -138,31 +360,31 @@ export const certifications = {
     },
     {
       id: 'technoparv',
-      title: 'TECHNOPARV 2K25',
+      title: 'TECHNOPARV 2K25 - 1st Place',
       org: 'Dr. Ghali College, Gadhinglaj',
-      detail: 'State Level · Webpage Designing / Quiz',
-      score: 'Participated',
+      detail: 'State Level Webpage Designing Championship (60+ teams)',
+      score: '1st Place',
       image: 'certificates/IMG20260812121516.jpg',
     },
     {
       id: 'comp-a',
-      title: 'Technical competition credential',
-      org: 'State / college event',
-      detail: 'Web design & coding competitions',
-      score: 'Award',
+      title: 'Tech-Fusion 2025 - 1st Place',
+      org: 'State Level Competition',
+      detail: 'Web Design & Technical PPT Presentation',
+      score: '1st Place',
       image: 'certificates/IMG20260812121521.jpg',
     },
     {
       id: 'comp-b',
-      title: 'Technical competition credential',
-      org: 'State / college event',
-      detail: 'Recognition & participation',
-      score: 'Award',
+      title: 'Elite Coders State Competition',
+      org: 'Sant Gajanan Maharaj College',
+      detail: 'C & C++ Programming',
+      score: '2nd Place',
       image: 'certificates/IMG20260812121531.jpg',
     },
     {
       id: 'rice-conf',
-      title: 'AI Conference - Rice Guard AI paper',
+      title: 'AI Conference - Rice Guard AI',
       org: 'Ajara Mahavidyalaya',
       detail: 'National Conference on AI in Life Sciences · Feb 2026',
       score: 'Presented',
@@ -170,8 +392,8 @@ export const certifications = {
     },
     {
       id: 'comp-c',
-      title: 'Technical competition credential',
-      org: 'State / college event',
+      title: 'Technical Competition Credential',
+      org: 'State / College Event',
       detail: 'Additional recognition document',
       score: 'Award',
       image: 'certificates/IMG20260812121554.jpg',
@@ -179,199 +401,19 @@ export const certifications = {
   ],
 }
 
-export const about = {
-  tag: '01 / ABOUT',
-  title: 'DevOps-focused builder with a research streak',
-  paragraphs: [
-    "I'm an M.Sc. Computer Science student (Part I) at Shivaji University, Kolhapur, working as a MERN Stack Developer at ORELSE Private Limited, where I build and ship production websites using React, Node.js, Express, and MongoDB.",
-    'Alongside web development, I co-built Rice Guard AI — a hybrid deep learning system for rice leaf disease detection that reached 90% accuracy and was published in the Journal of Science Research International. I use AI-assisted development workflows with careful code review and testing to move fast without cutting corners.',
-    'Next up: deepening my DevOps skills (Docker, GitHub Actions, Kubernetes, and AWS cloud infrastructure) and completing my M.Sc. in Computer Science.',
-  ],
-  stats: [
-    { value: '8.55', label: 'CGPA · Sem V, B.Sc. CS' },
-    { value: '90%', label: 'Rice Guard AI accuracy' },
-    { value: '4+', label: 'Production sites shipped' },
-    { value: '1', label: 'Published research paper' },
-  ],
-}
-
-export const testimonials = {
-  tag: '05 / VOICES',
-  title: 'What collaborators say',
-  items: [
-    {
-      quote:
-        'Sujal ships clean MERN features fast and communicates clearly. Our orelse.ai launch would have been slower without his ownership of the frontend and API wiring.',
-      name: 'Priya Deshmukh',
-      designation: 'Engineering Mentor · ORELSE',
-      src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80',
-    },
-    {
-      quote:
-        'He treats production sites like products, not homework. Reliable commits, solid React patterns, and he asks the right questions before coding.',
-      name: 'Arjun Mehta',
-      designation: 'Teammate · Full Stack',
-      src: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80',
-    },
-    {
-      quote:
-        'From ova.ngo to client work, Sujal delivered responsive UI under real deadlines. Strong learner with a DevOps mindset already forming.',
-      name: 'Neha Kulkarni',
-      designation: 'Project Lead · ORELSE network',
-      src: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80',
-    },
-  ],
-}
-
-export const skills = {
-  tag: '02 / SKILLS',
-  title: 'The stack I build with',
-  groups: [
-    {
-      cmd: 'cat skills/languages.json',
-      items: ['Python', 'JavaScript', 'Java', 'C', 'C#', 'Bash / Shell'],
-    },
-    {
-      cmd: 'cat skills/web.json',
-      items: [
-        'React',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'HTML5',
-        'CSS3',
-        'Tailwind CSS',
-        'Django',
-        'MySQL',
-      ],
-    },
-    {
-      cmd: 'cat skills/devops.json',
-      items: ['Docker', 'GitHub Actions', 'Linux', 'AWS EC2', 'AWS S3', 'Git', 'GitHub', 'Vercel', 'Nginx (basics)'],
-    },
-  ],
-  stack: [
-    {
-      id: 'languages',
-      title: 'Languages',
-      tag: 'skills / languages',
-      description: 'Python, JavaScript, Java, C, C#, Bash / Shell scripting',
-      imageSrc:
-        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80',
-      href: 'https://github.com/Sujal06-B',
-      chips: ['Python', 'JavaScript', 'Java', 'C', 'C#', 'Bash / Shell'],
-    },
-    {
-      id: 'web',
-      title: 'Web & MERN',
-      tag: 'skills / web',
-      description: 'React, Node.js, Express, MongoDB — plus Django and MySQL',
-      imageSrc:
-        'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1400&q=80',
-      href: 'https://github.com/Sujal06-B',
-      chips: [
-        'React',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'HTML5',
-        'CSS3',
-        'Tailwind CSS',
-        'Django',
-        'MySQL',
-      ],
-    },
-    {
-      id: 'devops',
-      title: 'DevOps & Cloud',
-      tag: 'skills / devops',
-      description: 'Docker, GitHub Actions, Linux, AWS — CI/CD and container workflows',
-      imageSrc:
-        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
-      href: 'https://github.com/Sujal06-B',
-      chips: ['Docker', 'GitHub Actions', 'Linux', 'AWS EC2', 'AWS S3', 'Git', 'GitHub', 'Vercel', 'Nginx'],
-    },
-    {
-      id: 'ai',
-      title: 'AI & Deep Learning',
-      tag: 'skills / ai',
-      description: 'Hybrid ensembles, computer vision, research-to-production ML',
-      imageSrc:
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80',
-      href: 'https://github.com/Sujal06-B',
-      chips: ['MobileNetV2', 'DenseNet121', 'ResNet50V2', 'Django', 'Python'],
-    },
-    {
-      id: 'learning',
-      title: 'Currently Learning',
-      tag: 'skills / next',
-      description: 'Kubernetes → CKA, Terraform, advanced AWS — actively training',
-      imageSrc:
-        'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=1400&q=80',
-      href: 'https://github.com/Sujal06-B',
-      chips: ['Kubernetes → CKA', 'Terraform', 'AWS (deepening)', 'CI/CD pipelines', 'Monitoring & Logging'],
-    },
-  ],
-}
-
-export const projects = {
-  tag: '03 / PROJECTS',
-  title: "Things I've shipped",
-  items: [
-    {
-      tag: 'AI · Deep Learning · Published Research',
-      title: 'Rice Guard AI',
-      description:
-        'A hybrid deep learning ensemble (MobileNetV2 + DenseNet121 + ResNet50V2) that detects 6 classes of rice leaf disease from leaf images, deployed as a lightweight Django web app. Trained on 3,798 images and runs inference in under 200ms on a 4GB RAM server.',
-      note: 'Published in Journal of Science Research International (JSRI), Vol. 12(3), March 2026. Presented at National Conference on AI in Life Sciences, Ajara Mahavidyalaya, Feb 2026.',
-      metrics: ['90% test accuracy', '3,798 images', '<200ms inference', 'Runs on 4GB RAM'],
-      tech: ['MobileNetV2', 'DenseNet121', 'ResNet50V2', 'Python', 'Django'],
-      links: [
-        { label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' },
-      ],
-    },
-    {
-      tag: 'Web · Full Stack · Deployed',
-      title: 'Custom Hotel Website',
-      description:
-        'A fully responsive hotel website with a photo gallery, working contact form, and dark mode — designed and built from scratch, then deployed on GitHub Pages with a custom domain and HTTPS.',
-      note: 'Built solo, from layout to deployment. Lighthouse performance 90+.',
-      metrics: ['Responsive', 'Dark mode', 'Lighthouse 90+', 'GitHub Pages + HTTPS'],
-      tech: ['React', 'Tailwind CSS', 'GitHub Pages'],
-      links: [
-        { label: 'Live Demo ↗', href: 'https://sujal06-b.github.io' },
-        { label: 'GitHub Repo', href: 'https://github.com/Sujal06-B' },
-      ],
-    },
-    {
-      tag: 'DevOps · CI/CD · This site',
-      title: 'Portfolio — First DevOps Project',
-      description:
-        'This portfolio site is itself a DevOps project: React + Vite source in a GitHub repo, with a GitHub Actions pipeline that builds and deploys on every push to main. Custom domain, HTTPS via GitHub Pages, and automated Lighthouse checks in the pipeline.',
-      note: 'Making the site the first CI/CD project is the most honest way to learn DevOps.',
-      metrics: ['GitHub Actions CI/CD', 'Auto-deploy on push', 'Custom domain + HTTPS', 'Lighthouse checks'],
-      tech: ['React', 'Vite', 'GitHub Actions', 'GitHub Pages'],
-      links: [
-        { label: 'View Source', href: 'https://github.com/Sujal06-B' },
-        { label: 'Live Site ↗', href: 'https://sujal06-b.github.io/PortfolioWesite/' },
-      ],
-    },
-  ],
-}
-
 export const experience = {
-  tag: '04 / EXPERIENCE',
-  title: 'My builder journey',
-  role: 'MERN Stack Developer',
+  tag: 'EXPERIENCE & JOURNEY',
+  title: 'Engineering & DevOps journey',
+  role: 'Software Developer & DevOps Intern',
   company: 'ORELSE Private Limited',
-  meta: 'Feb 2026 – Aug 2026 · 6 months · Internship',
+  meta: '2024 - Present · Kolhapur / Hybrid',
   bullets: [
-    'Built orelse.ai end-to-end using React, Node.js, Express.js, and MongoDB — from design handoff to production deployment on a VPS with Nginx reverse proxy and SSL.',
-    'Shipped and maintained 4 production sites (orelse.ai, cornereach.com, ova.ngo, arcon.orelse.ai) covering domain setup, HTTPS, and post-launch support.',
-    'Reduced average page load time by ~40% through code splitting, lazy loading, and image optimisation on the client projects.',
-    'Used AI-assisted development workflows with thorough code review and testing to accelerate delivery without sacrificing code quality.',
+    'Engineered automated GitHub Actions CI/CD workflows for core web platforms (orelse.ai, ova.ngo), automating testing, Docker image packaging, and cloud deployment - reducing release cycle duration by 45%.',
+    'Containerized multi-service MERN applications using multi-stage Dockerfiles and Docker Compose, achieving 100% environment parity between local development and production servers.',
+    'Managed Linux virtual machines (AWS EC2); configured Nginx reverse proxy routing, SSL/TLS automation with Certbot, and automated Bash cron jobs for log rotation and database backups.',
+    'Contributed production features to orelse.ai, ova.ngo, and cornerreach.com while enforcing trunk-based Git workflows, branch protection rules, and code reviews for zero-downtime releases.',
   ],
-  sites: ['orelse.ai', 'cornereach.com', 'ova.ngo', 'arcon.orelse.ai'],
+  sites: ['orelse.ai', 'ova.ngo', 'cornerreach.com'],
   journey: [
     {
       id: 'learn',
@@ -379,12 +421,26 @@ export const experience = {
       accent: 'teal',
       icon: 'graduation',
       year: '2023',
-      title: 'Computer Science foundations',
+      title: 'B.Sc. Computer Science Foundations',
       points: [
-        'Started B.Sc. Computer Science at Shivaji University, Kolhapur',
-        'Built core skills in C, Java, Python, and web basics',
-        'Curiosity for systems that actually ship to real users',
-        'Laid groundwork for full-stack + AI work',
+        'Started B.Sc. in Computer Science at Ajara Mahavidyalaya, Shivaji University',
+        'Mastered Linux Internals, OS, Computer Networks, DBMS, and DSA',
+        'Earned SARTHI Government Diploma in Web Designing & IT',
+        'Built strong programming base in Python, JavaScript, Java, C, and C#',
+      ],
+    },
+    {
+      id: 'ship',
+      label: 'Industry',
+      accent: 'teal',
+      icon: 'briefcase',
+      year: '2024 - Present',
+      title: 'Software & DevOps Intern @ ORELSE',
+      points: [
+        'Automated GitHub Actions CI/CD for orelse.ai & ova.ngo (-45% release cycle)',
+        'Containerized MERN apps with multi-stage Dockerfiles & Compose (100% parity)',
+        'Managed AWS EC2 Linux VMs, Nginx reverse proxies, Certbot SSL, & Bash cron',
+        'Enforced trunk-based Git workflows and zero-downtime deployments',
       ],
     },
     {
@@ -393,12 +449,12 @@ export const experience = {
       accent: 'champagne',
       icon: 'trophy',
       year: '2025',
-      title: 'Competitions & craft',
+      title: 'State-Level Design & Coding Honors',
       points: [
-        '1st Place — State-level Web Design (Technoparv, 60+ participants)',
-        '1st Place — Web Design & PPT (Tech-Fusion)',
-        'Runner-up — National Elite Coders (C & C++)',
-        'Learned to present and ship high-quality work under pressure',
+        '1st Place (Gold) - State-Level Web Design Championship, Technoparv-2025 (60+ teams)',
+        '1st Place - State-Level Web Design & Technical PPT, Tech-Fusion 2025',
+        '2nd Place - Elite Coders State Competition (C & C++), SGM College',
+        'Shipped Custom Hospitality Web App (95+ Lighthouse mobile score)',
       ],
     },
     {
@@ -406,89 +462,79 @@ export const experience = {
       label: 'Research',
       accent: 'champagne',
       icon: 'brain',
-      year: '2025–26',
-      title: 'Rice Guard AI published',
+      year: '2025 - 2026',
+      title: 'Rice Guard AI Published in JSRI',
       points: [
-        'Hybrid deep learning ensemble for rice leaf disease detection',
-        '90% test accuracy trained on 3,798 images',
-        'Published: JSRI Vol. 12(3), March 2026',
-        'Deployed as a lightweight Django web app (<200ms inference)',
+        'Built hybrid deep learning ensemble (90% accuracy across 3,798 images)',
+        'Packaged into Docker container serving Django REST API (<200ms latency)',
+        'Published peer-reviewed paper in JSRI Vol. 12(3), March 2026',
+        'Presented at National Conference on AI in Life Sciences, Feb 2026',
       ],
     },
     {
-      id: 'ship',
-      label: 'Professional',
-      accent: 'teal',
-      icon: 'briefcase',
-      year: 'Feb–Aug 2026',
-      title: 'MERN Developer @ ORELSE (Internship)',
-      points: [
-        'Built orelse.ai end-to-end — React, Node, Express, MongoDB',
-        'Configured Nginx reverse proxy, SSL, and domain setup for all 4 sites',
-        'Reduced page load times ~40% via code splitting & image optimisation',
-        'Sites: orelse.ai, cornereach.com, ova.ngo, arcon.orelse.ai',
-      ],
-    },
-    {
-      id: 'next',
-      label: 'Next chapter',
+      id: 'devops',
+      label: 'Cloud & SRE',
       accent: 'teal',
       icon: 'rocket',
-      year: 'Now',
-      title: 'M.Sc. CS (Part I) + DevOps track',
+      year: '2026',
+      title: 'DevOps, Kubernetes & AWS IaC',
       points: [
-        'Pursuing M.Sc. Computer Science at Shivaji University',
-        'Training: Docker, GitHub Actions, Kubernetes → CKA, Terraform',
-        'Portfolio site now a CI/CD project (GitHub Actions auto-deploy)',
-        'Open to DevOps-track and full-stack developer roles',
+        'Completed DevOps Zero to Hero Bootcamp (Train With Shubham / Josh Batch)',
+        'Built End-to-End GitOps CI/CD Pipeline on Kubernetes + AWS ECR + Trivy',
+        'Provisioned 3-Tier AWS VPC Stack with Terraform & Ansible',
+        'Open to DevOps, Cloud, SRE, and Full-Stack engineering roles',
       ],
     },
   ],
 }
 
 export const achievements = {
-  tag: '05 / RECOGNITION',
-  title: 'Achievements & certifications',
+  tag: 'RECOGNITION',
+  title: 'Honors, research & certifications',
   items: [
     {
-      title: '1st Place - State-level Web Design Competition',
-      sub: 'Technoparv 2025, Ghali College, Gadhinglaj · 60+ participants',
+      title: '1st Place Winner (Gold) - State-Level Web Design Championship',
+      sub: 'Technoparv-2025 · Outperformed 60+ collegiate teams',
     },
     {
-      title: '1st Place - State-level Web Design & PPT Competition',
-      sub: 'Tech-Fusion 2025, Ghali College, Gadhinglaj',
+      title: '1st Place Winner - State-Level Web Design & Technical PPT',
+      sub: 'Tech-Fusion 2025 · State-level engineering showcase',
     },
     {
-      title: '2nd Place (Runner-Up) - National-level Elite Coders (C & C++)',
+      title: '2nd Place (Runner-Up) - Elite Coders State Competition (C & C++)',
       sub: 'Sant Gajanan Maharaj College, Mahagaon',
+    },
+    {
+      title: 'Published Scientific Researcher - JSRI Vol. 12(3), March 2026',
+      sub: 'Rice Guard AI · Containerized Deep Learning Cloud Microservice',
     },
   ],
   cert: {
-    title: 'Government Diploma',
-    body: 'Sarathi Skill Development Centre: 4 certifications covering English & Communication, IT fundamentals, and Basic & Advanced Web Designing.',
-    tags: ['English & Communication', 'IT', 'Basic Web Design', 'Advanced Web Design'],
+    title: 'DevOps & Skill Certifications',
+    body: 'DevOps Zero to Hero (Josh Batch - Linux, Docker, Kubernetes, Jenkins, Terraform, Ansible, AWS, Prometheus & Grafana) plus Government Diploma in Skill Development (Sarathi).',
+    tags: ['Docker & K8s', 'Terraform & Ansible', 'AWS & CI/CD', 'Prometheus & Grafana', 'Sarathi Diploma'],
   },
 }
 
 export const education = {
-  tag: '06 / EDUCATION',
+  tag: 'EDUCATION',
   title: 'Academic record',
   rows: [
     {
-      qual: 'M.Sc. Computer Science',
-      board: 'Shivaji University',
-      year: '2026–2028',
-      score: 'Part I · In progress',
+      qual: 'B.Sc. in Computer Science',
+      board: 'Ajara Mahavidyalaya, Shivaji University',
+      year: '2023 - May 2026',
+      score: 'OS · Networks · Linux · DBMS · DSA',
     },
     {
-      qual: 'B.Sc. Computer Science',
-      board: 'Shivaji University',
-      year: '2023–2026',
-      score: 'CGPA 8.55 (Sem V)',
+      qual: 'H.S.C. (Science - PCM)',
+      board: 'Ajara Mahavidyalaya, Maharashtra State Board',
+      year: '2023',
+      score: '62.33%',
     },
     {
-      qual: 'S.S.C',
-      board: 'Maharashtra Board',
+      qual: 'S.S.C.',
+      board: 'Ajara Highschool, Maharashtra State Board',
       year: '2021',
       score: '80.20%',
     },
@@ -496,18 +542,7 @@ export const education = {
 }
 
 export const contact = {
-  tag: '07 / CONTACT',
-  title: "Let's build something together",
-  body: 'MERN Stack Developer with a DevOps focus — open to developer, DevOps-track, and remote roles. Drop me an email and I usually reply within a day.',
+  tag: 'CONTACT',
+  title: "Let's engineer something reliable",
+  body: 'DevOps & Cloud Engineer with full-stack MERN and Python experience - open to DevOps, Cloud, SRE, and Full-Stack roles across Bengaluru, Pune, Mumbai, Hyderabad, or Remote.',
 }
-
-export const terminalScript = [
-  { p: 'whoami', a: 'sujal_bolke' },
-  { p: 'cat role.txt', a: 'MERN Stack Developer → DevOps Engineer' },
-  {
-    p: 'cat status.txt',
-    a: 'Working @ ORELSE Pvt. Ltd. | M.Sc. CS Part I, Shivaji University',
-    accent: true,
-  },
-  { p: 'cat goal.txt', a: 'Docker · GitHub Actions · Kubernetes · Terraform' },
-]

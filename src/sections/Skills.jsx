@@ -1,69 +1,63 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { skills } from '../data/content'
 import Reveal from '../components/Reveal'
-import { CardStack } from '@/components/ui/card-stack'
-import { useMediaQuery } from '../hooks/useMediaQuery'
+import TechIcon from '../components/TechIcon'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './Skills.css'
 
-export default function Skills() {
-  const isNarrow = useMediaQuery('(max-width: 720px)')
-  const isTablet = useMediaQuery('(max-width: 960px)')
-  const [activeChips, setActiveChips] = useState(skills.stack[0]?.chips ?? [])
-
-  const cardWidth = isNarrow ? 260 : isTablet ? 340 : 440
-  const cardHeight = isNarrow ? 200 : isTablet ? 240 : 280
+export default function Skills({ onSelectTech }) {
+  const reduce = usePrefersReducedMotion()
 
   return (
     <section className="section skills" id="skills">
       <div className="wrap">
-        <Reveal>
-          <div className="section-tag">{skills.tag}</div>
-          <h2 className="section-title">{skills.title}</h2>
-        </Reveal>
-
-        <Reveal delay={0.06} className="skills-stack">
-          <CardStack
-            items={skills.stack}
-            initialIndex={0}
-            autoAdvance
-            intervalMs={3200}
-            pauseOnHover
-            showDots
-            loop
-            cardWidth={cardWidth}
-            cardHeight={cardHeight}
-            overlap={isNarrow ? 0.62 : 0.5}
-            spreadDeg={isNarrow ? 28 : 44}
-            maxVisible={isNarrow ? 5 : 7}
-            onChangeIndex={(_i, item) => setActiveChips(item.chips ?? [])}
-          />
-        </Reveal>
-
-        <Reveal delay={0.12} className="skills-active">
-          <div className="cmd">
-            <span className="prompt">$</span> cat active.stack.json
+        <Reveal className="section-header">
+          <div>
+            <div className="eyebrow">{skills.tag}</div>
+            <h2 className="section-title">
+              Core <span className="serif-accent">DevOps</span> &amp; engineering skills
+            </h2>
           </div>
-          <div className="chip-row">
-            {activeChips.map((item, i) => (
-              <motion.span
-                key={`${item}-${i}`}
-                className="chip"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 420,
-                  damping: 24,
-                  delay: i * 0.03,
-                }}
-                whileHover={{ y: -2, scale: 1.03 }}
+          <p className="section-subtitle">{skills.subtitle}</p>
+        </Reveal>
+
+        <div className="skills-bento">
+          {skills.stack.map((group, idx) => (
+            <Reveal key={group.id} delay={0.05 * idx}>
+              <motion.article
+                className="bezel-shell skill-shell"
+                whileHover={reduce ? undefined : { y: -4 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 26 }}
               >
-                {item}
-              </motion.span>
-            ))}
-          </div>
-        </Reveal>
+                <div className="bezel-core skill-core">
+                  <div className="skill-top">
+                    <span className="skill-category">{group.category}</span>
+                    <span className="skill-index">0{idx + 1}</span>
+                  </div>
+                  <h3>{group.title}</h3>
+                  <p className="skill-desc">{group.description}</p>
+                  <div className="skill-chips">
+                    {group.chips.map((chip) => (
+                      <motion.button
+                        type="button"
+                        className="skill-chip"
+                        key={chip}
+                        onClick={() => onSelectTech?.(chip)}
+                        title={`Filter projects using ${chip}`}
+                        whileHover={reduce ? undefined : { y: -2, scale: 1.03 }}
+                        whileTap={reduce ? undefined : { scale: 0.97 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                      >
+                        <TechIcon name={chip} size={20} />
+                        <span>{chip}</span>
+                      </motion.button>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

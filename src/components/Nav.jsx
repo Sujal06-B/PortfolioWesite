@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Moon, Sun } from 'lucide-react'
-import { nav } from '../data/content'
+import { PiDownloadSimpleBold, PiMoonDuotone, PiSunDuotone } from 'react-icons/pi'
+import { nav, profile } from '../data/content'
 import { useTheme } from '../context/ThemeContext'
 import Logo from './Logo'
 import './Nav.css'
@@ -10,56 +10,27 @@ import './Nav.css'
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
-  const [progress, setProgress] = useState(0)
   const { theme, toggleTheme } = useTheme()
+  const resumeHref = `${import.meta.env.BASE_URL}${profile.resume}`
 
   useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement
-      const max = doc.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? window.scrollY / max : 0)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const ids = [
-      'home',
-      'open-to',
-      'about',
-      'services',
-      'skills',
-      'projects',
-      'experience',
-      'testimonials',
-      'achievements',
-      'certificates',
-      'education',
-      'contact',
-    ]
+    const ids = ['home', 'about', 'skills', 'projects', 'experience', 'certifications', 'opensource', 'contact']
     const toNav = {
       home: 'home',
-      'open-to': 'home',
-      about: 'about',
-      services: 'services',
+      about: 'home',
       skills: 'skills',
       projects: 'projects',
       experience: 'experience',
-      testimonials: 'experience',
-      achievements: 'certificates',
-      certificates: 'certificates',
-      education: 'certificates',
+      certifications: 'certifications',
+      opensource: 'opensource',
       contact: 'contact',
     }
-
     const update = () => {
-      const navH =
-        parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue('--nav-h'),
-        ) || 68
-  const marker = navH + 24
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+        setActive('contact')
+        return
+      }
+      const marker = Math.min(200, window.innerHeight * 0.28)
       let current = 'home'
       for (const id of ids) {
         const el = document.getElementById(id)
@@ -79,31 +50,29 @@ export default function Nav() {
   }, [])
 
   return (
-    <header className="site-header">
-      <motion.div
-        className="scroll-progress"
-        style={{ scaleX: progress }}
-        aria-hidden
-      />
-      <nav className="site-nav wrap">
-        <Link to="/" className="logo" onClick={() => setOpen(false)} aria-label="Home">
-          <Logo />
+    <header className="island-header">
+      <nav className="island-nav" aria-label="Primary navigation">
+        <Link to="/" className="island-logo" onClick={() => setOpen(false)} aria-label="Sujal Bolke home">
+          <Logo compact />
         </Link>
 
-        <ul className="nav-links">
+        <ul className="island-links">
           {nav.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className={active === item.id ? 'active' : ''}
-                onClick={() => setOpen(false)}
+                className={active === item.id ? 'is-active' : ''}
+                onClick={() => {
+                  setActive(item.id)
+                  setOpen(false)
+                }}
               >
                 {item.label}
                 {active === item.id && (
                   <motion.span
-                    className="active-line"
-                    layoutId="nav-active"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="island-active-pill"
+                    layoutId="island-nav-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
               </a>
@@ -111,19 +80,30 @@ export default function Nav() {
           ))}
         </ul>
 
-        <div className="nav-actions">
+        <div className="island-actions">
+          <a
+            href={resumeHref}
+            download="Sujal_Bolke_Resume.pdf"
+            className="island-resume"
+            aria-label="Download resume PDF"
+          >
+            <PiDownloadSimpleBold size={14} aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
           <button
             type="button"
-            className="theme-toggle"
+            className="island-theme"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
           >
-            {theme === 'dark' ? <Sun size={16} strokeWidth={1.75} /> : <Moon size={16} strokeWidth={1.75} />}
+            {theme === 'dark' ? <PiSunDuotone size={16} /> : <PiMoonDuotone size={16} />}
           </button>
 
           <button
-            className="nav-toggle"
+            type="button"
+            className={`island-toggle ${open ? 'is-open' : ''}`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -137,22 +117,37 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="nav-mobile"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="island-drawer"
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
           >
-            {nav.map((item) => (
-              <a
+            {nav.map((item, idx) => (
+              <motion.a
                 key={item.id}
                 href={`#${item.id}`}
-                className={active === item.id ? 'active' : ''}
-                onClick={() => setOpen(false)}
+                className={active === item.id ? 'is-active' : ''}
+                onClick={() => {
+                  setActive(item.id)
+                  setOpen(false)
+                }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.04 * idx, duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
               >
                 {item.label}
-              </a>
+              </motion.a>
             ))}
+            <a
+              href={resumeHref}
+              download="Sujal_Bolke_Resume.pdf"
+              className="island-drawer__resume"
+              onClick={() => setOpen(false)}
+            >
+              <PiDownloadSimpleBold size={15} aria-hidden="true" />
+              Download Resume (PDF)
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
