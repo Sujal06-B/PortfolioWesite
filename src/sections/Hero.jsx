@@ -5,6 +5,7 @@ import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa'
 import { hero, profile } from '../data/content'
 import { HeroGraphicViewport } from '../components/InfraGraphics'
 import TechMarquee from '../components/TechMarquee'
+import WarpedGrid from '../components/WarpedGrid'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './Hero.css'
 
@@ -17,7 +18,7 @@ const SPECIALIZATIONS = [
   'Full-Stack MERN & Python',
 ]
 
-export default function Hero() {
+export default function Hero({ onOpenCommand }) {
   const reduce = usePrefersReducedMotion()
   const graphicSrc = `${import.meta.env.BASE_URL}${hero.graphic}`
   const [specIdx, setSpecIdx] = useState(0)
@@ -32,6 +33,7 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero-root" aria-labelledby="hero-heading">
+      <WarpedGrid />
       <div className="hero-shell wrap">
         <div className="hero-copy">
           <div className="eyebrow hero-eyebrow">
@@ -139,6 +141,29 @@ export default function Hero() {
             </nav>
             <span className="hero-meta-sep" aria-hidden="true" />
             <span className="hero-availability">Open to DevOps · Cloud · SRE · Full-Stack</span>
+            {onOpenCommand && (
+              <>
+                <span className="hero-meta-sep" aria-hidden="true" />
+                <button type="button" className="hero-cmdk-hint" onClick={onOpenCommand}>
+                  Press <kbd>⌘K</kbd> for shortcuts
+                </button>
+              </>
+            )}
+          </motion.div>
+
+          <motion.div
+            className="hero-telemetry"
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.58, ease }}
+            aria-label="Engineering impact metrics"
+          >
+            {hero.telemetry.map((item) => (
+              <div className="hero-telemetry__cell" key={item.label}>
+                <span className="hero-telemetry__val">{item.value}</span>
+                <span className="hero-telemetry__lbl">{item.label}</span>
+              </div>
+            ))}
           </motion.div>
         </div>
 

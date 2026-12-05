@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import {
   PiGitBranchDuotone,
   PiShieldCheckDuotone,
@@ -18,6 +18,7 @@ import {
   PiArrowRightBold,
 } from 'react-icons/pi'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import DotMatrixReveal from './DotMatrixReveal'
 import './InfraGraphics.css'
 
 const PIPELINE_STAGES = [
@@ -219,44 +220,24 @@ const MINI_DIAGRAMS = {
 export function HeroGraphicViewport({ src, alt }) {
   const reduce = usePrefersReducedMotion()
   const ref = useRef(null)
+  const [replayKey, setReplayKey] = useState(0)
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
   })
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, 36])
-
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const rotateX = useSpring(my, { stiffness: 180, damping: 24 })
-  const rotateY = useSpring(mx, { stiffness: 180, damping: 24 })
-
-  const handleMove = (e) => {
-    if (reduce || !ref.current) return
-    const rect = ref.current.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width - 0.5
-    const py = (e.clientY - rect.top) / rect.height - 0.5
-    mx.set(px * 8)
-    my.set(-py * 8)
-  }
-
-  const handleLeave = () => {
-    mx.set(0)
-    my.set(0)
-  }
+  const imgY = useTransform(scrollYProgress, [0, 1], [0, 24])
 
   return (
     <div className="hero-perspective">
       <motion.div
         ref={ref}
         className="bezel-shell hero-frame-outer"
-        style={reduce ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-        initial={reduce ? false : { opacity: 0, y: 24, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduce ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="bezel-core hero-frame-inner">
+          <DotMatrixReveal src={src} triggerKey={replayKey} />
           <motion.img
             src={src}
             alt={alt}
@@ -276,7 +257,23 @@ export function HeroGraphicViewport({ src, alt }) {
             transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <span>Kolhapur, IN</span>
-            <span>DevOps · Cloud · MERN</span>
+            <button
+              type="button"
+              onClick={() => setReplayKey((k) => k + 1)}
+              title="Replay dot-matrix scan"
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'inherit',
+                font: 'inherit',
+                cursor: 'pointer',
+                padding: 0,
+                textDecoration: 'underline',
+                textUnderlineOffset: '3px',
+              }}
+            >
+              DevOps · Cloud · MERN ↻
+            </button>
           </motion.div>
         </div>
       </motion.div>

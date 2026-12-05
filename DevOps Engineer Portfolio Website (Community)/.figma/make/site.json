@@ -1,0 +1,10 @@
+{
+  "description": "Showcase your DevOps expertise with a modern portfolio featuring projects, skills, and certifications, designed to impress potential employers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

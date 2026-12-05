@@ -1,4 +1,4 @@
-﻿.exp-featured-shell {
+.exp-featured-shell {
   margin-bottom: 20px;
 }
 
@@ -72,8 +72,8 @@
 }
 
 .exp-site-pill:hover {
-  color: var(--green);
-  border-color: rgba(79, 124, 255, 0.35);
+  color: var(--green-bright);
+  border-color: var(--green);
 }
 
 .exp-bullets {

@@ -1,9 +1,19 @@
 import { motion } from 'framer-motion'
+import { Activity, Cloud, Code2, Container, FileCode2, Workflow } from 'lucide-react'
 import { skills } from '../data/content'
 import Reveal from '../components/Reveal'
 import TechIcon from '../components/TechIcon'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './Skills.css'
+
+const SKILL_ICONS = {
+  cloud: Cloud,
+  containers: Container,
+  cicd: Workflow,
+  iac: FileCode2,
+  observability: Activity,
+  fullstack: Code2,
+}
 
 export default function Skills({ onSelectTech }) {
   const reduce = usePrefersReducedMotion()
@@ -22,18 +32,23 @@ export default function Skills({ onSelectTech }) {
         </Reveal>
 
         <div className="skills-bento">
-          {skills.stack.map((group, idx) => (
-            <Reveal key={group.id} delay={0.05 * idx}>
-              <motion.article
-                className="bezel-shell skill-shell"
-                whileHover={reduce ? undefined : { y: -4 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              >
-                <div className="bezel-core skill-core">
-                  <div className="skill-top">
-                    <span className="skill-category">{group.category}</span>
-                    <span className="skill-index">0{idx + 1}</span>
-                  </div>
+          {skills.stack.map((group, idx) => {
+            const GroupIcon = SKILL_ICONS[group.id] || Cloud
+            return (
+              <Reveal key={group.id} delay={0.05 * idx}>
+                <motion.article
+                  className="bezel-shell skill-shell"
+                  whileHover={reduce ? undefined : { y: -2 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+                >
+                  <div className="bezel-core skill-core">
+                    <div className="skill-top">
+                      <span className="skill-category-wrap">
+                        <GroupIcon size={15} className="skill-cat-icon" aria-hidden="true" />
+                        <span className="skill-category">{group.category}</span>
+                      </span>
+                      <span className="skill-index">0{idx + 1}</span>
+                    </div>
                   <h3>{group.title}</h3>
                   <p className="skill-desc">{group.description}</p>
                   <div className="skill-chips">
@@ -52,11 +67,12 @@ export default function Skills({ onSelectTech }) {
                         <span>{chip}</span>
                       </motion.button>
                     ))}
+                    </div>
                   </div>
-                </div>
-              </motion.article>
-            </Reveal>
-          ))}
+                </motion.article>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

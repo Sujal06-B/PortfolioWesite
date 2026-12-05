@@ -11,7 +11,7 @@ import {
 import { projects } from '../data/content'
 import Reveal from '../components/Reveal'
 import TechIcon from '../components/TechIcon'
-import { PipelineVisualizer, ProjectArchitectureDiagram } from '../components/InfraGraphics'
+import ArchitectureBlueprints from '../components/ArchitectureBlueprints'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './Projects.css'
 
@@ -77,12 +77,6 @@ function ProjectCard({ project, index, featured = false }) {
               <p>{project.solution}</p>
             </div>
           </div>
-
-          {featured ? (
-            <PipelineVisualizer />
-          ) : (
-            <ProjectArchitectureDiagram type={project.diagramType} />
-          )}
 
           <div className="outcomes-wrap">
             <div className="case-label case-label--green">
@@ -154,6 +148,8 @@ export default function Projects({ techFilter, onClearTechFilter }) {
           </div>
           <p className="section-subtitle">{projects.subtitle}</p>
         </Reveal>
+
+        <ArchitectureBlueprints />
 
         <div className="project-controls">
           <div className="project-filters" role="tablist" aria-label="Filter projects by category">

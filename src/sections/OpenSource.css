@@ -1,4 +1,4 @@
-﻿.oss-ledger {
+.oss-ledger {
   border-top: 1px solid var(--border);
   margin-bottom: 28px;
 }
@@ -42,9 +42,9 @@
 .oss-status {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: var(--green);
+  color: var(--green-bright);
   background: var(--green-soft);
-  border: 1px solid rgba(79, 124, 255, 0.24);
+  border: 1px solid var(--border-strong);
   padding: 3px 9px;
   border-radius: 999px;
 }

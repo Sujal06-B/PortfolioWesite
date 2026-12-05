@@ -6,6 +6,8 @@ import {
   PiCopyDuotone,
   PiDownloadSimpleBold,
   PiEnvelopeSimpleDuotone,
+  PiGithubLogoDuotone,
+  PiLinkedinLogoDuotone,
   PiPhoneDuotone,
 } from 'react-icons/pi'
 import { contact, profile } from '../data/content'
@@ -37,11 +39,45 @@ export default function Contact() {
               </h2>
               <p className="contact-body">{contact.body}</p>
 
+              <div className="contact-cards">
+                <a href={`mailto:${profile.email}`} className="contact-card">
+                  <span className="contact-card__icon" aria-hidden="true">
+                    <PiEnvelopeSimpleDuotone size={20} />
+                  </span>
+                  <div className="contact-card__text">
+                    <span className="contact-card__label">Email</span>
+                    <span className="contact-card__value">{profile.email}</span>
+                  </div>
+                  <PiArrowUpRightBold size={14} className="contact-card__arrow" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card"
+                >
+                  <span className="contact-card__icon" aria-hidden="true">
+                    <PiGithubLogoDuotone size={20} />
+                  </span>
+                  <div className="contact-card__text">
+                    <span className="contact-card__label">GitHub</span>
+                    <span className="contact-card__value">@Sujal06-B</span>
+                  </div>
+                  <PiArrowUpRightBold size={14} className="contact-card__arrow" aria-hidden="true" />
+                </a>
+              </div>
+
               <div className="contact-actions">
-                <a href={`mailto:${profile.email}`} className="btn-pill btn-pill--primary">
-                  <span>{profile.email}</span>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-pill btn-pill--primary"
+                >
+                  <span>Connect on LinkedIn</span>
                   <span className="btn-pill__icon" aria-hidden="true">
-                    <PiEnvelopeSimpleDuotone size={15} />
+                    <PiLinkedinLogoDuotone size={16} />
                   </span>
                 </a>
 
@@ -80,22 +116,12 @@ export default function Contact() {
               </div>
 
               <div className="contact-links">
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn <PiArrowUpRightBold size={12} aria-hidden="true" />
-                </a>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub <PiArrowUpRightBold size={12} aria-hidden="true" />
-                </a>
                 <a href={profile.phoneHref}>
-                  <PiPhoneDuotone size={14} aria-hidden="true" /> {profile.phone}
+                  <PiPhoneDuotone size={14} aria-hidden="true" />
+                  <span>{profile.phone}</span>
+                </a>
+                <a href={profile.instagram} target="_blank" rel="noopener noreferrer">
+                  Instagram <PiArrowUpRightBold size={12} aria-hidden="true" />
                 </a>
                 <span>{profile.location}</span>
               </div>

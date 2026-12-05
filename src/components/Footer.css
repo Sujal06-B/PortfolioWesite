@@ -1,9 +1,9 @@
 .editorial-footer {
   position: relative;
   z-index: 1;
-  background: #0b0d11;
-  color: #f4f4f5;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--footer-bg);
+  color: var(--text);
+  border-top: 1px solid var(--border);
 }
 
 .editorial-footer__top {

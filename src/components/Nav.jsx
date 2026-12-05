@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { PiDownloadSimpleBold, PiMoonDuotone, PiSunDuotone } from 'react-icons/pi'
+import { PiCommandBold, PiDownloadSimpleBold, PiMoonDuotone, PiSunDuotone } from 'react-icons/pi'
 import { nav, profile } from '../data/content'
 import { useTheme } from '../context/ThemeContext'
 import Logo from './Logo'
 import './Nav.css'
 
-export default function Nav() {
+export default function Nav({ onOpenCommand }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   const { theme, toggleTheme } = useTheme()
@@ -90,6 +90,17 @@ export default function Nav() {
             <PiDownloadSimpleBold size={14} aria-hidden="true" />
             <span>Resume</span>
           </a>
+
+          <button
+            type="button"
+            className="island-cmdk"
+            onClick={onOpenCommand}
+            aria-label="Open command palette (Ctrl+K or Cmd+K)"
+            title="Command Palette (⌘K)"
+          >
+            <PiCommandBold size={13} aria-hidden="true" />
+            <span>K</span>
+          </button>
 
           <button
             type="button"

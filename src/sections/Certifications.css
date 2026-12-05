@@ -29,9 +29,9 @@
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--green-bright);
   background: var(--green-soft);
-  border: 1px solid rgba(79, 124, 255, 0.24);
+  border: 1px solid var(--border-strong);
   padding: 4px 10px;
   border-radius: 999px;
 }

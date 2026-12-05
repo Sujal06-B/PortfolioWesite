@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { PiCaretDownBold, PiCertificateDuotone, PiMagnifyingGlassPlusDuotone, PiXBold } from 'react-icons/pi'
+import { PiCaretDownBold, PiMagnifyingGlassPlusDuotone, PiXBold } from 'react-icons/pi'
 import { certifications } from '../data/content'
 import Reveal from '../components/Reveal'
-import TechIcon from '../components/TechIcon'
+import CredentialShelf from '../components/CredentialShelf'
 import './Certifications.css'
 
 export default function Certifications() {
@@ -32,31 +32,11 @@ export default function Certifications() {
           <p className="section-subtitle">{certifications.subtitle}</p>
         </Reveal>
 
-        <div className="cert-featured-grid">
-          {certifications.featured.map((item, idx) => (
-            <Reveal key={item.id} delay={0.05 * idx}>
-              <article className="bezel-shell cert-f-shell">
-                <div className="bezel-core cert-f-core">
-                  <div className="cert-f-top">
-                    <span className="cert-f-badge">{item.badge}</span>
-                    <PiCertificateDuotone size={24} className="cert-f-icon" aria-hidden="true" />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p className="cert-f-issuer">{item.issuer}</p>
-                  <p className="cert-f-detail">{item.detail}</p>
-                  <div className="cert-f-tech">
-                    {item.tech.map((t) => (
-                      <span key={t}>
-                        <TechIcon name={t} size={17} />
-                        <span>{t}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <CredentialShelf
+          featured={certifications.featured}
+          scans={certifications.items}
+          onOpenScan={(cert) => setPreview(cert)}
+        />
 
         <Reveal delay={0.14} className="certs-drawer-wrap">
           <button
